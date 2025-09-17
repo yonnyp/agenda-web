@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Agenda de Tareas</title>
+  <link rel="preconnect" href="re">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="recr.css">
+ 
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: url("/imagenes/fondo.jpg") ;
+      
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px;
+      color: #0b5aaa;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 0;
+    }
+
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 850px;
+      background: #ffffffee;
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 35px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 25px;
+      color: #1a202c;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 25px 0 15px;
+      color: #34495e;
+    }
+
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border: 1px solid #dcdcdc;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #3498db;
+      box-shadow: 0 0 6px rgba(52,152,219,0.4);
+    }
+
+    textarea {
+      resize: none;
+      min-height: 60px;
+    }
+
+    .btn {
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3498db, #2980b9);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(41,128,185,0.4);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #27ae60, #1e8449);
+    }
+
+    .btn-success:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(30,132,73,0.4);
+    }
+
+
+    ul {
+      list-style: none;
+      margin-top: 15px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .task-card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.2s ease, border 0.3s ease;
+    }
+
+    .task-card:hover {
+      transform: scale(1.01);
+      border-color: #3498db;
+    }
+
+    .task-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #2c3e50;
+    }
+
+    .task-desc {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .task-date {
+      font-size: 13px;
+      color: #888;
+    }
+
+    .task-status {
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    .done {
+      background: #eafaf1 !important;
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+
+    .task-actions {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body> 
+  </div>
+</header>
+ 
+  <div class="container">
+     <header class="navbar">
+  <div class="logo">
+    📚 Mi Agenda Escolar
+  </div>
+  <div class="social-icons">
+    <a href="https://facebook.com" target="_blank">🌐</a>
+    <a href="https://twitter.com" target="_blank">🐦</a>
+    <a href="https://instagram.com" target="_blank">📸</a>
+    <a href="mailto:soporte@miagenda.com">✉️</a>
+  </div>
+</header>
+    <h1>📚 Agenda de Tareas</h1>
+    
+
+    <form action="/addTask" method="post">
+        <input type="text" name="title" placeholder="Título de la tarea" required>
+        <textarea name="description" placeholder="Descripción"></textarea>
+        <input type="datetime-local" name="dateTime" required>
+        <button type="submit" class="btn btn-primary">➕ Agregar tarea</button>
+    </form>
+    <form action="/setEmail" method="post" style="margin-bottom: 20px;">
+    <input type="email" name="email" placeholder="Tu correo electrónico" required>
+    <button type="submit" class="btn btn-primary">📩 Guardar correo</button>
+
+</form>
+ 
+ 
+    <h2>Mis Tareas</h2>
+    <ul>
+        <li th:each="task, stat : ${tasks}" 
+            th:class="'task-card ' + (${task.done} ? 'done' : '')">
+            
+            <span class="task-title" th:text="${task.title}"></span>
+            <span class="task-desc" th:text="${task.description}"></span>
+            <span class="task-date">⏰ <span th:text="${task.dateTime}"></span></span>
+            <span class="task-status" th:text="${task.done} ? '✔ Completada' : '⏳ Pendiente'"></span>
+
+            <div class="task-actions" th:if="${!task.done}">
+              <form th:action="@{'/done/' + ${stat.index}}" method="post">
+                <button type="submit" class="btn btn-success">✔ Marcar como hecha</button>
+              
+
+
+
+
+              </form>
+            </div>
+        </li>
+    </ul>
+  </div>
+ 
+</body>
+
+
+
+</html>
+
